@@ -1,8 +1,5 @@
 # LAB-03 Privacidad, cumplimiento y gobierno de los datos
 
-## 1. Introducción
-Una base de datos puede estar bien protegida y aun así tener problemas de privacidad si guarda datos de más, los usa para otra cosa o nunca los elimina.
-
 ## 2. Inventario de datos
 ```
 Campo | Dato personal | Finalidad | Necesario | Nivel de acceso | Retención propuesta
@@ -79,12 +76,3 @@ Política de control de acceso |  | X (se aplica con controles técnicos)
 8. Roles, vistas, cifrado, TLS, enmascaramiento, auditoría y respaldos protegidos.
 9. Dónde están los datos y sus copias, cómo identificar al titular, qué está autorizado y qué plazos aplican.
 10. DBA: controles técnicos. Responsable de privacidad: coordina solicitudes y políticas. Jurídico: interpreta la ley. Propietario: decide el uso y quién accede.
-
-## Verificación final
-- Seguridad protege la información; privacidad cuida que su tratamiento sea adecuado para la persona.
-- No se deben usar todos los datos para cualquier propósito, solo para finalidades definidas e informadas.
-- Guardar más aumenta el riesgo y el costo.
-- ARCO implica poder localizar, corregir, eliminar o excluir datos.
-- La conservación indefinida agranda el daño de una filtración.
-- El propietario de los datos decide la finalidad junto con privacidad y jurídico.
-- El DBA implementa controles y escala las decisiones legales.
