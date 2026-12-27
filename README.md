@@ -1,6 +1,6 @@
 # LAB-03 Privacidad, cumplimiento y gobierno de los datos
 
-## 2. Inventario de datos
+## Inventario de datos
 ```
 Campo | Dato personal | Finalidad | Necesario | Nivel de acceso | Retención propuesta
 id | Sí, al vincularse con la persona | Identificar el registro | Sí | DBA y sistemas | Mientras exista el registro
@@ -13,16 +13,16 @@ ciudad | Sí, combinado con otros | Estadística y atención | Sí | Analítica 
 codigo_postal | Sí, combinado con otros | Región y domicilio fiscal | Según el caso | Facturación, analítica por región | Según finalidad
 fecha_alta | Sí, vinculado a la persona | Antigüedad y control de retención | Sí | DBA y sistemas | Mientras exista el registro
 ```
-## 3. Finalidades
+## Finalidades
 Soporte usa nombre, correo y teléfono. Facturación usa nombre, RFC y datos fiscales. Analítica solo necesita datos agregados. El DBA administra, pero eso no le permite usar los datos para cualquier fin.
 
-## 4. Minimización
+## Minimización
 Soporte no necesita RFC, edad ni código postal, por eso su tabla tiene solo id, nombre, correo y teléfono. Para analítica basta con ciudad y rangos de edad, lo que expone menos que la tabla completa.
 
-## 5. Control de acceso
+## Control de acceso
 El rol analista solo consulta la vista v_analitica_clientes. No puede leer clientes ni ver nombre, correo o RFC. Apliqué minimización y mínimo privilegio. La vista no agrega por sí sola, y en grupos muy pequeños alguien podría ser reconocido.
 
-## 6. Derechos ARCO
+## Derechos ARCO
 - Acceso: se localiza con un SELECT. La organización además debe informar finalidades, origen, a quién se transfieren y cómo ejercer sus derechos.
 - Rectificación: se corrige solo el dato erróneo, con solicitud autorizada y registro de quién lo cambió. Al probarlo, clientes_soporte conservó el correo anterior, así que las copias también se deben actualizar.
 - Cancelación: hay que revisar copias, respaldos y sistemas externos antes de borrar.
@@ -30,10 +30,10 @@ El rol analista solo consulta la vista v_analitica_clientes. No puede leer clien
 
 La trazabilidad importa porque permite demostrar quién hizo cada cambio y cuándo.
 
-## 7. Retención
+## Retención
 El plazo se define según la finalidad y las obligaciones legales, y se documenta. No debe ser indefinido.
 
-## 8. Gobierno de datos
+## Gobierno de datos
 | Dato | Finalidad | Responsable | Usuarios autorizados | Protección | Retención | Acción al finalizar |
 |---|---|---|---|---|---|---|
 | nombre | Atención y facturación | Gerencia comercial | Soporte, facturación | Roles | Relación y plazo legal | Eliminar o anonimizar |
@@ -46,10 +46,10 @@ El plazo se define según la finalidad y las obligaciones legales, y se document
 
 El DBA es custodio: implementa los controles, pero no decide las finalidades.
 
-## 9. Evaluación integral
+## Evaluación integral
 Los riesgos principales son el acceso amplio de analítica, las copias reales en desarrollo, el uso de correos en marketing sin finalidad documentada y la falta de retención.
 
-## 10. Conclusiones
+## Conclusiones
 Aprendí que la seguridad protege el dato y la privacidad pregunta si debo tenerlo, para qué y por cuánto tiempo.
 
 ## Controles técnicos y administrativos
